@@ -1,15 +1,7 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { site } from "@/lib/site";
 
+// Crawling stays allowed so search engines can read the noindex tag while indexing is off.
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = "https://viratsathavara.info";
-
-  return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-      },
-    ],
-    sitemap: `${baseUrl}/sitemap.xml`,
-  };
+  return { rules: { userAgent: "*", allow: "/", disallow: "/api/" }, ...(site.allowIndexing && { sitemap: `${site.url}/sitemap.xml` }) };
 }
