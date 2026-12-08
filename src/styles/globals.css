@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 html { scroll-behavior: smooth; color-scheme: light; }
+html.lenis { scroll-behavior: auto; }
 body { @apply overflow-x-clip bg-paper font-sans text-ink antialiased; }
 h1, h2, h3 { text-wrap: balance; }
 :focus-visible { outline: 3px solid #f97316; outline-offset: 3px; }
@@ -32,8 +33,47 @@ h1, h2, h3 { text-wrap: balance; }
   .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 28%; }
 }
 
+/* Page openings. Type and spacing follow the screen's height as well as its width, so a laptop shows the
+   whole hero (words, buttons and screenshots) without scrolling. */
+.hero { padding-block: clamp(2rem, 5svh, 5rem) clamp(2.5rem, 6svh, 5rem); min-height: calc(100svh - 4rem - 1px); align-content: center; }
+.hero-gap { margin-top: clamp(.75rem, 2.4svh, 1.75rem); }
+.hero-title { font-size: clamp(2rem, 8.4vw, 2.9rem); line-height: 1.05; }
+.page-head { padding-block: clamp(2rem, 7svh, 5rem); }
+.page-title { font-size: clamp(2rem, min(4.6vw, 7.6svh), 3.5rem); line-height: 1.06; }
+@media (min-width: 640px) and (max-width: 1023px) { .hero-title { font-size: 3.25rem; } }
+@media (min-width: 1024px) {
+  .hero-title { font-size: clamp(2.25rem, min(3.8vw, 6.8svh), 3.75rem); }
+  .hero-visual { max-width: max(26rem, calc((100svh - 11rem) * 1.25)); justify-self: end; }
+}
+
+/* Logo loader. The splash covers the first load; the veil covers only the content area on page changes,
+   so the header stays put. Neither takes clicks, and both end hidden. */
+.splash, .veil { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1.75rem; background: #eff1ec; border-bottom: 3px solid #f97316; pointer-events: none; }
+.splash { z-index: 100; animation: lift .5s cubic-bezier(.76,0,.24,1) 1s forwards; }
+.veil { top: 4rem; z-index: 35; animation: lift .42s cubic-bezier(.76,0,.24,1) .28s forwards; }
+@keyframes lift { to { transform: translateY(-101%); visibility: hidden; } }
+
+.loader-mark path { stroke-width: 2.5; stroke-dasharray: 1; }
+.splash .loader-mark path { fill-opacity: 0; stroke-dashoffset: 1; animation: draw .55s ease-in-out forwards, fill .35s ease-out .55s forwards; }
+.splash .loader-mark path + path { animation-delay: .15s, .65s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fill { to { fill-opacity: 1; } }
+
+.splash-bar { width: 7rem; height: 3px; background: #f97316; transform-origin: left; animation: grow 1s ease-in-out both; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.veil .loader-mark { animation: pop .28s cubic-bezier(.22,1,.36,1) both; }
+@keyframes pop { from { opacity: .35; transform: scale(.9); } to { opacity: 1; transform: none; } }
+
+/* Orange line under the header showing how far down the page you are. */
+.read-progress { position: absolute; inset: auto 0 -1px; height: 2px; background: #f97316; transform-origin: left; transform: scaleX(0); }
+@supports (animation-timeline: scroll()) { .read-progress { animation: grow linear both; animation-timeline: scroll(); } }
+
+@media print { .splash, .veil { display: none; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .splash, .veil { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 

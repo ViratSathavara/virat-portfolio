@@ -49,6 +49,7 @@ export function Header() {
           {open ? <X aria-hidden /> : <Menu aria-hidden />}
         </button>
       </div>
+      <span aria-hidden className="read-progress" />
       {open && (
         <nav id="mobile-nav" aria-label="Mobile" className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-rule bg-card px-5 py-2 shadow-xl lg:hidden">
           {nav.map((n) => <Link key={n.href} href={n.href} onClick={() => setOpen(false)} aria-current={current(n.href)} className="block border-b border-rule py-3.5 font-display text-xl font-bold aria-[current=page]:text-brand">{n.label}</Link>)}

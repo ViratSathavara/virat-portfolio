@@ -27,10 +27,10 @@ export default function About() {
       <Container>
         <div className="grid gap-12 py-14 md:grid-cols-[1fr_2fr] md:py-24">
           <aside className="space-y-6 md:sticky md:top-24 md:self-start">
-            <div className="relative aspect-[4/5] max-w-xs overflow-hidden rounded-xl md:max-w-[clamp(11rem,calc((100dvh-18rem)*0.8),20rem)]"><Image src={site.photo} alt="Portrait of Virat Sathavara" fill sizes="320px" priority className="object-cover object-top" /></div>
+            <div className="relative aspect-[4/5] max-w-xs overflow-hidden rounded-xl md:max-w-[clamp(11rem,calc((100dvh-18rem)*0.8),20rem)]"><Image src={site.photo} alt="Portrait of Virat Sathavara" title="Virat Sathavara, Frontend Engineer" fill sizes="320px" priority className="object-cover object-top" /></div>
             <p className="flex flex-wrap gap-x-5">{(["LinkedIn", "GitHub"] as const).map((name) => {
-              const { Icon, color } = brands[name];
-              return <a key={name} href={name === "LinkedIn" ? site.linkedin : site.github} target="_blank" rel="me noopener noreferrer" className={link}><Icon aria-hidden className="h-5 w-5" style={{ color }} />{name}</a>;
+              const { Icon, color, title } = brands[name];
+              return <a key={name} href={name === "LinkedIn" ? site.linkedin : site.github} target="_blank" rel="me noopener noreferrer" title={title} className={link}><Icon aria-hidden className="h-5 w-5" style={{ color }} />{name}</a>;
             })}</p>
             <div className="flex flex-wrap gap-3"><Button href="/resume" variant="outline"><FileText aria-hidden className="h-4 w-4" />Résumé</Button><Button href="/contact"><Mail aria-hidden className="h-4 w-4" />Contact me</Button></div>
           </aside>

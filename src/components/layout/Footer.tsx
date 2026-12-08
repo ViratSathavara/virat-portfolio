@@ -21,8 +21,8 @@ export function Footer() {
             <p className="flex text-[#EFF1EC]"><Lockup className="h-11" text="text-2xl" /></p>
             <p className="mt-3 max-w-xs text-white/75">{site.tagline}. {site.availability}.</p>
             <ul className="mt-6 flex gap-2">{socials.map(([label, href]) => {
-              const { Icon } = brands[label];
-              return <li key={label}><a href={href} target="_blank" rel="me noopener noreferrer" aria-label={label} className="grid h-11 w-11 place-items-center rounded-md border border-white/20 text-lg hover:border-brand hover:text-brand"><Icon aria-hidden /></a></li>;
+              const { Icon, title } = brands[label];
+              return <li key={label}><a href={href} target="_blank" rel="me noopener noreferrer" title={title} className="grid h-11 w-11 place-items-center rounded-md border border-white/20 text-lg hover:border-brand hover:text-brand"><Icon aria-hidden /><span className="sr-only">{title}</span></a></li>;
             })}</ul>
           </div>
           <nav aria-label="Footer">
@@ -44,7 +44,7 @@ export function Footer() {
         </div>
         <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 py-6 text-sm text-white/70">
           <p>© {new Date().getFullYear()} {site.name}</p>
-          <a href="#top" className="flex min-h-11 items-center gap-2 rounded-md border border-white/20 px-4 hover:border-brand hover:text-brand">Back to top<ArrowUp aria-hidden className="h-4 w-4" /></a>
+          <a href="#top" className="flex min-h-11 w-full items-center justify-center sm:w-auto gap-2 rounded-md border border-white/20 px-4 hover:border-brand hover:text-brand">Back to top<ArrowUp aria-hidden className="h-4 w-4" /></a>
         </div>
       </div>
     </footer>

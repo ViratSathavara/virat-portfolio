@@ -21,7 +21,7 @@ export const buttonClass = (variant: Variant) => {
     outline: "border border-ink/25 bg-card text-ink hover:border-ink",
     light: "bg-ink text-white hover:bg-white hover:text-ink",
   }[variant];
-  return `group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md px-5 font-semibold transition-colors ${look}`;
+  return `group inline-flex w-full sm:w-auto min-h-12 items-center justify-center gap-2.5 rounded-md px-5 font-semibold transition-colors ${look}`;
 };
 
 export function Button({ href, children, variant = "solid" }: { href: string; children: ReactNode; variant?: Variant }) {
@@ -30,7 +30,7 @@ export function Button({ href, children, variant = "solid" }: { href: string; ch
 
 /** The two actions that close every key page. */
 export const Actions = ({ variant = "solid" }: { variant?: Variant }) => (
-  <div className="flex flex-wrap gap-3">
+  <div className="flex w-full flex-wrap gap-3 sm:w-auto">
     <Button href="/contact?intent=project" variant={variant}>Start a project</Button>
     <a href={site.resumePdf} download className={buttonClass("outline")}>Download résumé<Download aria-hidden className="h-4 w-4" /></a>
   </div>
@@ -66,10 +66,10 @@ export function PageHeader({ crumbs, eyebrow, title, intro, meta }: { crumbs?: C
     <header className="relative border-b border-rule">
       <div aria-hidden className="grid-paper absolute inset-0" />
       <Container>
-        <div className="relative py-10 md:py-20">
+        <div className="page-head relative">
           {crumbs && <Crumbs items={crumbs} />}
           <Eyebrow>{eyebrow}</Eyebrow>
-          <h1 className="rise mt-5 max-w-4xl font-display text-[clamp(2.25rem,5.4vw,4.25rem)] font-bold leading-[1.02] tracking-tight">{title}</h1>
+          <h1 className="page-title mt-5 max-w-4xl font-display font-bold tracking-tight">{title}</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-soft">{intro}</p>
           {meta && <p className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-sm text-soft">{meta}</p>}
         </div>

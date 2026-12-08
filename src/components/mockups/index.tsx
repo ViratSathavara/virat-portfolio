@@ -38,7 +38,7 @@ const views = {
   hr: () => <Board brand="People" accent="#f97316" nav={["Dashboard", "Attendance", "Leave", "Payroll", "Documents"]} stats={[["Present", "46"], ["On leave", "4"], ["Pending", "7"]]} rows={[["Employee A", "Casual leave", "Approved"], ["Employee B", "Sick leave", "Review"], ["Employee C", "Payslip", "Ready"]]} />,
 };
 
-/** `decorative`: nearby text already says what this shows, so it is hidden from assistive technology. */
+/** `decorative` hides a drawn illustration from assistive technology. Screenshots always carry alt and title. */
 export function Mockup({ item, priority = false, decorative = false, sizes = "(max-width: 768px) 100vw, 640px" }: { item: Work; priority?: boolean; decorative?: boolean; sizes?: string }) {
   const View = item.mock ? views[item.mock] : null;
   const address = item.live ? new URL(item.live).host.replace("www.", "") : "private system";
@@ -46,16 +46,16 @@ export function Mockup({ item, priority = false, decorative = false, sizes = "(m
     <Frame address={address}>
       {View
         ? <div className="mock h-full" {...(decorative ? { "aria-hidden": true } : { role: "img", "aria-label": `Illustration of ${item.name} with sample data` })}><View /></div>
-        : <Image src={item.image!} alt={decorative ? "" : `Home page of the ${item.name} website`} fill sizes={sizes} priority={priority} className="object-cover object-top" />}
+        : <Image src={item.image!} alt={`Home page of the ${item.name} website`} title={`${item.name} website`} fill sizes={sizes} priority={priority} className="object-cover object-top" />}
     </Frame>
   );
 }
 
-export function Phone({ item, decorative = false, className = "" }: { item: Work; decorative?: boolean; className?: string }) {
+export function Phone({ item, className = "" }: { item: Work; className?: string }) {
   if (!item.mobile) return null;
   return (
     <div className={`overflow-hidden rounded-[1.4rem] border-[5px] border-ink bg-ink shadow-2xl ${className}`}>
-      <div className="relative aspect-[390/800] overflow-hidden rounded-[1rem]"><Image src={item.mobile} alt={decorative ? "" : `${item.name} website on a phone`} fill sizes="220px" className="object-cover object-top" /></div>
+      <div className="relative aspect-[390/800] overflow-hidden rounded-[1rem]"><Image src={item.mobile} alt={`${item.name} website on a phone`} title={`${item.name} mobile view`} fill sizes="220px" className="object-cover object-top" /></div>
     </div>
   );
 }

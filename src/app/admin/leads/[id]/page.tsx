@@ -41,7 +41,7 @@ export default async function LeadPage({ params, searchParams }: { params: Promi
             <section className="panel p-5 sm:p-6">
               <h2 className="font-display text-xl font-bold">Message</h2>
               <p className="mt-3 whitespace-pre-wrap break-words leading-relaxed">{lead.message}</p>
-              <a href={`mailto:${encodeURIComponent(lead.email).replace("%40", "@")}?subject=${subject}`} className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-md bg-brand px-5 font-semibold text-ink hover:bg-ink hover:text-white"><Mail aria-hidden className="h-4 w-4" />Reply by email</a>
+              <a href={`mailto:${encodeURIComponent(lead.email).replace("%40", "@")}?subject=${subject}`} className="mt-5 inline-flex min-h-12 w-full items-center justify-center sm:w-auto gap-2 rounded-md bg-brand px-5 font-semibold text-ink hover:bg-ink hover:text-white"><Mail aria-hidden className="h-4 w-4" />Reply by email</a>
             </section>
             <section className="panel p-5 sm:p-6">
               <h2 className="font-display text-xl font-bold">Details</h2>
@@ -64,7 +64,7 @@ export default async function LeadPage({ params, searchParams }: { params: Promi
               <p className="mt-2 text-sm text-soft">This removes the message and your notes for good. It cannot be undone.</p>
               <form action={removeLead} className="mt-3">
                 <input type="hidden" name="id" value={lead.id} />
-                <button type="submit" className="min-h-11 rounded-md bg-red-700 px-5 font-semibold text-white hover:bg-red-800">Yes, delete</button>
+                <button type="submit" className="min-h-11 w-full sm:w-auto rounded-md bg-red-700 px-5 font-semibold text-white hover:bg-red-800">Yes, delete</button>
               </form>
             </details>
           </div>

@@ -15,27 +15,29 @@ export function Hero() {
     <section className="relative">
       <div aria-hidden className="grid-paper absolute inset-0" />
       <Container>
-        <div className="relative grid items-center gap-14 py-12 md:py-20 lg:grid-cols-[1fr_1.05fr] lg:gap-10">
+        <div className="hero relative grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-10">
           <div>
             <p className="rise flex items-center gap-3">
-              <span className="relative h-12 w-12 overflow-hidden rounded-full border-2 border-card shadow"><Image src={site.photo} alt={`Portrait of ${site.name}`} fill sizes="120px" className="origin-[50%_28%] scale-[2.2] object-cover object-top" priority /></span>
+              <span className="relative h-12 w-12 overflow-hidden rounded-full border-2 border-card shadow"><Image src={site.photo} alt={`Portrait of ${site.name}`} title={`${site.name}, ${site.role}`} fill sizes="120px" className="origin-[50%_28%] scale-[2.2] object-cover object-top" priority /></span>
               <span className="leading-tight"><b className="block">{site.name}</b><span className="text-sm text-soft">{site.role}, {site.location}</span></span>
             </p>
-            <h1 className="mt-7 font-display text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[1] tracking-tight">
+            <h1 className="hero-title hero-gap font-display font-bold tracking-tight">
               Frontend Engineer building <span className="text-brand">websites and business systems.</span>
             </h1>
-            <p className="mt-5 font-display text-xl font-bold">Websites and business systems that do real work.</p>
-            <p className="mt-3 max-w-xl text-lg leading-relaxed text-soft">I build with React, Next.js and TypeScript: public websites, booking flows, dashboards, CRM and ERP portals, and the automation behind them.</p>
-            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+            <p className="hero-gap font-display text-lg font-bold sm:text-xl">Websites and business systems that do real work.</p>
+            <p className="mt-2 max-w-xl leading-relaxed text-soft sm:text-lg">I build with React, Next.js and TypeScript: public websites, booking flows, dashboards, CRM and ERP portals, and the automation behind them.</p>
+            <ul className="hero-gap flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
               {([[MapPin, site.location], [Clock, `${site.years} years of experience`], [CircleCheck, site.availability]] as const).map(([FactIcon, text]) => <li key={text} className="flex items-center gap-2"><FactIcon aria-hidden className="h-4 w-4 shrink-0 text-brand" />{text}</li>)}
             </ul>
-            <div className="mt-7"><Actions /></div>
-            <p className="mt-4"><Link href="/case-studies" className="inline-block py-2 font-semibold underline decoration-brand decoration-2 underline-offset-4 hover:text-brand">View case studies</Link></p>
+            <div className="hero-gap flex flex-wrap items-center gap-x-5 gap-y-2">
+              <Actions />
+              <Link href="/case-studies" className="inline-block w-full py-2 text-center sm:w-auto font-semibold underline decoration-brand decoration-2 underline-offset-4 hover:text-brand">View case studies</Link>
+            </div>
           </div>
-          <div className="relative pb-10 pr-6 sm:pr-16">
+          <div className="hero-visual relative w-full pb-10 pr-6 sm:pr-16">
             <div className="shadow-[0_40px_70px_-40px_rgba(16,27,23,0.55)]"><Mockup item={bySlug("theindia")!} decorative priority sizes="(max-width: 1024px) 90vw, 640px" /></div>
             <div className="absolute -bottom-2 left-0 w-[52%] -rotate-2 shadow-[0_30px_50px_-25px_rgba(16,27,23,0.6)] sm:-left-4"><Mockup item={bySlug("epimech")!} decorative sizes="340px" /></div>
-            <Phone item={bySlug("realterz")!} decorative className="absolute -bottom-6 right-0 w-[24%] rotate-3" />
+            <Phone item={bySlug("realterz")!} className="absolute -bottom-6 right-0 w-[24%] rotate-3" />
           </div>
         </div>
       </Container>
@@ -45,7 +47,7 @@ export function Hero() {
 
 export function TrustStrip() {
   const rows: [Icon, string, React.ReactNode][] = [
-    [Briefcase, "Teams worked with", experience.map((e) => e.company.replace(" Pvt. Ltd.", "")).join(", ")],
+    [Briefcase, "Teams worked with", ["Olbuz", ...experience.map((e) => e.company.replace(" Pvt. Ltd.", ""))].join(", ")],
     [Code, "Core stack", <TechList key="stack" items={site.stack} />],
     [Layers, "In the work shown", `${work.filter((w) => w.live).length} live public sites and products, ${caseStudies.length} case studies`],
   ];

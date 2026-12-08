@@ -41,7 +41,7 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Qu
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="font-display text-3xl font-bold">Leads</h1>
-          <a href="/admin/export" className="flex min-h-11 items-center gap-2 rounded-md border border-ink/25 bg-card px-4 text-sm font-semibold hover:border-ink">Export CSV<Download aria-hidden className="h-4 w-4" /></a>
+          <a href="/admin/export" className="flex min-h-11 w-full items-center justify-center sm:w-auto gap-2 rounded-md border border-ink/25 bg-card px-4 text-sm font-semibold hover:border-ink">Export CSV<Download aria-hidden className="h-4 w-4" /></a>
         </div>
 
         {deleted && <p role="status" className="mt-4 rounded-md border border-rule bg-card px-4 py-3 font-semibold">Lead deleted.</p>}

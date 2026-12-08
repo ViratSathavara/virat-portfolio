@@ -48,7 +48,7 @@ export const serviceIcons: Record<string, Icon> = {
 };
 
 export const brands = {
-  GitHub: { Icon: SiGithub as Icon, color: "#181717" },
-  LinkedIn: { Icon: FaLinkedinIn as Icon, color: "#0A66C2" },
-  WhatsApp: { Icon: SiWhatsapp as Icon, color: "#1FAF54" },
+  GitHub: { Icon: SiGithub as Icon, color: "#181717", title: "Virat Sathavara on GitHub" },
+  LinkedIn: { Icon: FaLinkedinIn as Icon, color: "#0A66C2", title: "Virat Sathavara on LinkedIn" },
+  WhatsApp: { Icon: SiWhatsapp as Icon, color: "#1FAF54", title: "Message Virat Sathavara on WhatsApp" },
 };

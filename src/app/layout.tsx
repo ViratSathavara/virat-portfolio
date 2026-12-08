@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Consent } from "@/components/layout/Consent";
 import { Events } from "@/components/layout/Events";
 import { PublicOnly } from "@/components/layout/PublicOnly";
+import { RouteVeil, SmoothScroll, Splash } from "@/components/layout/Motion";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
@@ -34,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:bg-ink focus:px-4 focus:py-3 focus:text-paper">Skip to content</a>
         <JsonLd data={siteSchema} />
-        <PublicOnly><Header /></PublicOnly>
+        <PublicOnly><Splash /><Header /><RouteVeil /><SmoothScroll /></PublicOnly>
         <main id="main">{children}</main>
         <PublicOnly>
           <Footer />
