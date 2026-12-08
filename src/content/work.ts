@@ -5,7 +5,7 @@
  * - Private systems get a `mock` illustration with sample data, never a screenshot of real data.
  */
 export const categories = [
-  { id: "website", label: "Websites", singular: "Website", short: "Web", color: "#C2410C", blurb: "Public sites built to be found, read and acted on." },
+  { id: "website", label: "Websites", singular: "Website", short: "Web", color: "#F97316", blurb: "Public sites built to be found, read and acted on." },
   { id: "booking", label: "Booking systems", singular: "Booking", short: "Book", color: "#0B7A58", blurb: "Appointment, consultation and service requests." },
   { id: "crm", label: "CRM and leads", singular: "CRM", short: "CRM", color: "#B0185A", blurb: "Capturing enquiries and managing customer communication." },
   { id: "erp", label: "ERP and HR", singular: "ERP", short: "ERP", color: "#6B2FD6", blurb: "Internal systems for staff, shifts, payroll and invoices." },
@@ -179,4 +179,3 @@ export const work: Work[] = [
 
 export const bySlug = (slug: string) => work.find((w) => w.slug === slug);
 export const inCategory = (cat: Cat) => work.filter((w) => w.uses[cat]);
-export const featured = ["theindia", "adtorise-pms", "shiftit-health", "epimech"];

@@ -31,7 +31,7 @@ export function Consent() {
       )}
       {choice === null && (
         <div role="region" aria-label="Analytics consent" className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-xl border border-rule bg-card p-5 shadow-xl">
-          <p className="text-sm text-soft">May we use analytics cookies to see which pages are useful?</p>
+          <p className="text-sm text-soft">May I use analytics cookies to see which pages are useful?</p>
           <div className="mt-4 flex gap-3">
             <button type="button" onClick={() => save("yes")} className="min-h-11 rounded-md bg-brand px-5 text-sm font-semibold text-ink">Accept</button>
             <button type="button" onClick={() => save("no")} className="min-h-11 rounded border border-rule px-5 text-sm font-semibold">Decline</button>

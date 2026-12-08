@@ -6,7 +6,7 @@ const config: Config = {
     extend: {
       colors: {
         paper: "#EFF1EC", card: "#FFFFFF", ink: "#101B17", soft: "#4E5C57",
-        rule: "rgba(16,27,23,0.13)", brand: "#F97316", accent: "#C2410C", "accent-deep": "#9A3412",
+        rule: "rgba(16,27,23,0.13)", brand: "#F97316",
       },
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],

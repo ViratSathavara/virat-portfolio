@@ -1,11 +1,10 @@
 import type { MetadataRoute } from "next";
-import { posts } from "@/content/posts";
+import { caseStudies } from "@/content/case-studies";
 import { services } from "@/content/services";
-import { work } from "@/content/work";
 import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["", "/services", "/work", "/about", "/blog", "/contact", "/privacy",
-    ...services.map((s) => `/services/${s.slug}`), ...work.map((w) => `/work/${w.slug}`), ...posts.map((p) => `/blog/${p.slug}`)];
-  return paths.map((path) => ({ url: `${site.url}${path}` }));
+  const pages = ["", "/about", "/services", "/case-studies", "/resume", "/contact", "/privacy",
+    ...services.map((s) => `/services/${s.slug}`), ...caseStudies.map((s) => `/case-studies/${s.slug}`)];
+  return pages.map((path) => ({ url: `${site.url}${path}`, lastModified: site.updated }));
 }

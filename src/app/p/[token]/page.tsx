@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { proposals } from "@/content/proposals";
-import { work } from "@/content/work";
-import { WorkCard } from "@/components/sections";
+import { caseStudies } from "@/content/case-studies";
+import { StudyCard } from "@/components/sections";
 import { Button, Container, PageHeader } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Private proposal", robots: { index: false, follow: false } };
@@ -23,7 +23,7 @@ export default async function ProposalPage({ params }: { params: Promise<{ token
           <p className="mt-3 text-xl">{p.quote}</p>
           <p className="mb-8 mt-3 text-soft">{p.nextStep}</p>
           <Button href="/contact">Reply to this proposal</Button>
-          <div className="mt-16 space-y-12">{work.filter((w) => p.workSlugs.includes(w.slug)).map((w) => <WorkCard key={w.slug} item={w} />)}</div>
+          <div className="mt-16 space-y-12">{caseStudies.filter((s) => s.projects.some((x) => p.workSlugs.includes(x))).map((s) => <StudyCard key={s.slug} study={s} />)}</div>
         </div>
       </Container>
     </>

@@ -5,7 +5,7 @@
 html { scroll-behavior: smooth; color-scheme: light; }
 body { @apply overflow-x-clip bg-paper font-sans text-ink antialiased; }
 h1, h2, h3 { text-wrap: balance; }
-:focus-visible { outline: 3px solid #c2410c; outline-offset: 3px; }
+:focus-visible { outline: 3px solid #f97316; outline-offset: 3px; }
 .on-dark :focus-visible { outline-color: #f97316; }
 .on-brand :focus-visible { outline-color: #101b17; }
 
@@ -36,3 +36,22 @@ h1, h2, h3 { text-wrap: balance; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Long-form text (case studies, services) */
+.prose { @apply text-lg leading-relaxed text-soft; overflow-wrap: break-word; }
+.prose > * + * { @apply mt-4; }
+.prose h2 { @apply mt-12 font-display text-3xl font-bold leading-tight tracking-tight text-ink; }
+.prose h3 { @apply mt-8 font-display text-2xl font-bold text-ink; }
+.prose > h2:first-child { @apply mt-0; }
+.prose strong { @apply font-semibold text-ink; }
+.prose a { @apply font-medium text-brand underline underline-offset-4 hover:text-ink; }
+.prose ul, .prose ol { @apply space-y-2.5 pl-6; }
+.prose ul { list-style: square; }
+.prose ol { list-style: decimal; }
+.prose li::marker { color: #f97316; }
+.table-scroll { @apply overflow-x-auto rounded-xl border border-rule bg-card; }
+.prose table { @apply w-full min-w-[34rem] text-left text-base; }
+.prose th, .prose td { @apply border-b border-rule px-4 py-3 align-top; }
+.prose thead th { @apply bg-ink text-white; }
+.prose tbody th { @apply font-semibold text-ink; }
+.prose tbody tr:last-child > * { @apply border-b-0; }
